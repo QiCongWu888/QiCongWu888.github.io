@@ -12,6 +12,10 @@ try { [Console]::OutputEncoding = [System.Text.Encoding]::UTF8 } catch { }
 
 Set-Location $PSScriptRoot
 
+# 让 Python 的输出在控制台里正常显示中文
+chcp.com 65001 > $null
+$env:PYTHONIOENCODING = "utf-8"
+
 # 关掉换行符转换，否则 git 每次都往 stderr 打一堆 warning
 git config core.autocrlf false 2>$null
 

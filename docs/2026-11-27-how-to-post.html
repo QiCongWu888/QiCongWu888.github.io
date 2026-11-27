@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>这个博客怎么发新文章</title>
+  <meta name="description" content="一个大一开始写代码的人：环境、报错、题解。">
+  <link rel="stylesheet" href="style.css">
+  <link rel="alternate" type="application/rss+xml" title="启明记" href="feed.xml">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">启明记</a>
+    <nav class="site-nav">
+      <a href="archive.html">归档</a>
+      <a href="tags.html">标签</a>
+      
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <article class="post">
+  <h1>这个博客怎么发新文章</h1>
+  <div class="meta">2026-11-27 · 1 分钟 <span class="tag">[博客</span> <span class="tag">流程]</span></div>
+  <div class="body">
+<h2>三步</h2>
+<ol><li>在 <code>content\</code> 里新建一个文件，名字用 <code>日期-英文短名.md</code>，例如 <code>2026-12-01-mqtt.md</code></li><li>双击项目根目录的 <code>发布.bat</code></li><li>等一分钟，打开 <code>https://qicongwu888.github.io/</code></li></ol>
+<h2>文件开头必须有的五行</h2>
+<pre><code>---
+title: 标题
+date: 2026-12-01
+tags: [标签1, 标签2]
+summary: 一句话摘要，会显示在首页卡片上
+---</code></pre>
+<p>下面是正文，从 <code>## 二级标题</code> 开始写。</p>
+<h2>为什么没有后台</h2>
+<p>因为博客是静态的：本地生成 HTML，推到 GitHub，GitHub Pages 负责发。没有服务器要维护，没有数据库会挂，一年零成本。</p>
+<p>代价是发文章得跑一次脚本——但这恰好是我想练的东西：把重复动作写成脚本。</p>
+  </div>
+  <nav class="pager">
+    <a href="2026-11-26-env.html">← 把开发环境装进 D 盘，顺手清掉 C 盘的 30 GB</a>
+    <a href="index.html">回到首页</a>
+    <a href="2026-11-27-p1001.html">洛谷 P1001：第一次 AC 教会我的三件事 →</a>
+  </nav>
+</article>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 启明 · 用 Python 手写的静态博客</p>
+  </footer>
+</body>
+</html>

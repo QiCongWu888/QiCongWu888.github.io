@@ -1,0 +1,173 @@
+/* ---------- 基础 ---------- */
+:root {
+  --fg: #1f2328;
+  --muted: #6a737d;
+  --line: #e5e7eb;
+  --accent: #1f6feb;
+  --bg: #ffffff;
+  --code-bg: #f6f8fa;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fg: #e6edf3;
+    --muted: #8b949e;
+    --line: #30363d;
+    --accent: #58a6ff;
+    --bg: #0d1117;
+    --code-bg: #161b22;
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 16px/1.75 -apple-system, "PingFang SC", "Microsoft YaHei", "Segoe UI", sans-serif;
+}
+
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 0 20px 64px;
+}
+
+/* ---------- 页头页脚 ---------- */
+.site-header {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 20px 16px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+
+.logo {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--fg);
+  text-decoration: none;
+}
+
+.site-nav a {
+  margin-left: 16px;
+  font-size: 14px;
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.site-nav a:hover { color: var(--accent); }
+
+.site-footer {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 24px 20px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 13px;
+}
+
+/* ---------- 首页 ---------- */
+.intro { padding: 32px 0 8px; }
+.intro h1 { margin: 0 0 8px; font-size: 28px; }
+.intro p { margin: 0; color: var(--muted); }
+
+.card {
+  padding: 24px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.card h2 { margin: 0 0 6px; font-size: 20px; }
+.card h2 a { color: var(--fg); text-decoration: none; }
+.card h2 a:hover { color: var(--accent); }
+.card .summary { margin: 8px 0 0; color: var(--muted); }
+
+/* ---------- 文章 ---------- */
+.post { padding-top: 32px; }
+.post h1 { font-size: 28px; margin: 0 0 8px; }
+.post .body h2 { margin-top: 32px; font-size: 21px; }
+.post .body h3 { margin-top: 24px; font-size: 17px; }
+
+.meta {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 24px;
+}
+
+.tag {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 1px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+/* ---------- 代码 ---------- */
+pre {
+  background: var(--code-bg);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 14px 16px;
+  overflow-x: auto;
+  font-size: 13.5px;
+  line-height: 1.6;
+}
+
+code {
+  font-family: "Cascadia Code", Consolas, "Courier New", monospace;
+}
+
+p code, li code {
+  background: var(--code-bg);
+  padding: 2px 5px;
+  border-radius: 4px;
+  font-size: 0.9em;
+}
+
+/* ---------- 引用 / 列表 / 表格 ---------- */
+blockquote {
+  margin: 20px 0;
+  padding: 4px 16px;
+  border-left: 3px solid var(--accent);
+  color: var(--muted);
+}
+
+blockquote p { margin: 8px 0; }
+
+ul, ol { padding-left: 24px; }
+li { margin: 4px 0; }
+
+hr {
+  border: none;
+  border-top: 1px solid var(--line);
+  margin: 32px 0;
+}
+
+a { color: var(--accent); }
+
+img { max-width: 100%; height: auto; }
+
+/* ---------- 归档 / 标签 ---------- */
+.archive { list-style: none; padding: 0; }
+.archive li { display: flex; gap: 12px; padding: 6px 0; border-bottom: 1px dashed var(--line); }
+.archive .d { color: var(--muted); font-size: 13px; min-width: 64px; }
+
+h2 small { color: var(--muted); font-weight: 400; font-size: 14px; }
+
+/* ---------- 上下篇 ---------- */
+.pager {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 48px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+}
+
+.pager a { text-decoration: none; max-width: 45%; }

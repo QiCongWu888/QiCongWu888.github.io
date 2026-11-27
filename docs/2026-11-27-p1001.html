@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>洛谷 P1001：第一次 AC 教会我的三件事</title>
+  <meta name="description" content="一个大一开始写代码的人的记录：环境、报错、题解。">
+  <link rel="stylesheet" href="style.css">
+  <link rel="alternate" type="application/rss+xml" title="代码与题" href="feed.xml">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">代码与题</a>
+    <nav class="site-nav">
+      <a href="archive.html">归档</a>
+      <a href="tags.html">标签</a>
+      
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <article class="post">
+  <h1>洛谷 P1001：第一次 AC 教会我的三件事</h1>
+  <div class="meta">2026-11-27 · 3 分钟 <span class="tag">Python</span> <span class="tag">算法</span> <span class="tag">洛谷</span></div>
+  <div class="body">
+<p>题目简单到不像题：输入两个整数，输出它们的和。</p>
+<pre><code>输入：1 2
+输出：3</code></pre>
+<p>我写的第一版：</p>
+<pre><code class="lang-python">a = int(input())
+b = int(input())
+print(a + b)</code></pre>
+<p>提交，<strong>WA</strong>。</p>
+<h2>第一件事：输入不一定分两行</h2>
+<p><code>input()</code> 一次只读一行。如果两个数在同一行（<code>1 2</code>），第一行的 <code>int(&quot;1 2&quot;)</code> 直接抛异常。</p>
+<p>正确读法是把整行按空格切：</p>
+<pre><code class="lang-python">a, b = map(int, input().split())
+print(a + b)</code></pre>
+<p><code>split()</code> 按任意空白切分（空格、制表符、多个连续空格都行），<code>map(int, ...)</code> 把每段转成整数。</p>
+<p>或者更通用一点——读取所有数字，不关心它们怎么排布：</p>
+<pre><code class="lang-python">import sys
+nums = list(map(int, sys.stdin.read().split()))
+print(nums[0] + nums[1])</code></pre>
+<p>以后遇到「第一行 n，第二行 n 个数」这种题，第二种写法能少改很多地方。</p>
+<h2>第二件事：Python 的整数不会溢出</h2>
+<p>C++ 里两个 <code>int</code> 相加，超过 21 亿就溢出，得开 <code>long long</code>。</p>
+<p>Python 不用管，它的 <code>int</code> 是任意精度的：</p>
+<pre><code class="lang-python">print(2 ** 100)  # 1267650600228229401496703205376</code></pre>
+<p>所以看到「答案可能很大，请对 1e9+7 取模」的题，Python 可以直接算完再取模。</p>
+<p>但有个反例：<strong>不要用浮点数做大数运算</strong>。<code>float</code> 有精度上限，超过 2^53 就开始丢位。</p>
+<h2>第三件事：别用 eval</h2>
+<p>网上有人这么写：</p>
+<pre><code class="lang-python">print(eval(input()))</code></pre>
+<p>能过。但 <code>eval</code> 会执行任意代码，输入 <code>__import__(&#x27;os&#x27;).system(&#x27;...&#x27;)</code> 就出事。</p>
+<p>洛谷不会攻击你，但这是坏习惯，改起来很便宜。</p>
+<h2>现在我的模板</h2>
+<pre><code class="lang-python">import sys
+
+def solve():
+    data = sys.stdin.read().split()
+    if not data:
+        return
+    a, b = int(data[0]), int(data[1])
+    print(a + b)
+
+solve()</code></pre>
+<p>多套一层 <code>solve()</code> 是为了后面加多组测试数据时不用改结构。</p>
+<hr>
+<p>A+B 本身没有任何技巧。但它把「怎么读输入」这个动作逼着我搞清楚了——后面十七道题都在用同一个模板。</p>
+  </div>
+  <nav class="pager">
+    <a href="2026-11-26-env.html">← 把开发环境装进 D 盘，顺手清掉 C 盘的 30 GB</a>
+    <a href="index.html">回到首页</a>
+    <span></span>
+  </nav>
+</article>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 你的ID · 用 Python 手写的静态博客</p>
+  </footer>
+</body>
+</html>

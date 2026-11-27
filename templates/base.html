@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{page_title}}</title>
+  <meta name="description" content="{{site_desc}}">
+  <link rel="stylesheet" href="style.css">
+  <link rel="alternate" type="application/rss+xml" title="{{site_name}}" href="feed.xml">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">{{site_name}}</a>
+    <nav class="site-nav">
+      <a href="archive.html">归档</a>
+      <a href="tags.html">标签</a>
+      {{nav}}
+    </nav>
+  </header>
+
+  <main class="wrap">
+    {{content}}
+  </main>
+
+  <footer class="site-footer">
+    <p>© {{year}} {{author}} · 用 Python 手写的静态博客</p>
+  </footer>
+</body>
+</html>

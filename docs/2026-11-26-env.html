@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>把开发环境装进 D 盘，顺手清掉 C 盘的 30 GB</title>
+  <meta name="description" content="一个大一开始写代码的人的记录：环境、报错、题解。">
+  <link rel="stylesheet" href="style.css">
+  <link rel="alternate" type="application/rss+xml" title="代码与题" href="feed.xml">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="index.html">代码与题</a>
+    <nav class="site-nav">
+      <a href="archive.html">归档</a>
+      <a href="tags.html">标签</a>
+      
+    </nav>
+  </header>
+
+  <main class="wrap">
+    <article class="post">
+  <h1>把开发环境装进 D 盘，顺手清掉 C 盘的 30 GB</h1>
+  <div class="meta">2026-11-26 · 3 分钟 <span class="tag">环境</span> <span class="tag">Windows</span></div>
+  <div class="body">
+<p>笔记本是 256 GB 固态，C 盘 120 GB，装完系统和一堆软件之后只剩 <strong>6.5 GB</strong>。</p>
+<p>那天系统直接弹窗说磁盘空间不足，我才开始查。</p>
+<h2>先看清楚谁在吃空间</h2>
+<p>不要靠感觉删，先看数字：</p>
+<pre><code class="lang-powershell">Get-ChildItem C:\Users\Administrator\AppData\Local -Directory |
+  ForEach-Object {
+    $s = (Get-ChildItem $_.FullName -Recurse -Force -ErrorAction SilentlyContinue |
+          Measure-Object Length -Sum).Sum
+    &quot;{0,-24} {1,8:N0} MB&quot; -f $_.Name, ($s / 1MB)
+  } |
+  Sort-Object -Descending</code></pre>
+<p>结果第一名不是我想的任何东西：<strong>剪映的缓存 2.4 GB</strong>，第二是 WPS 1.4 GB。</p>
+<p>真正的大头在别的地方——桌面上的虚拟机 21 GB，躺着一个解压后就没再用过的 Kali 镜像。</p>
+<h2>三个判断标准</h2>
+<p>判断一个东西能不能删，我只用三条：</p>
+<ol><li><strong>能重新下载吗？</strong> 能，就敢删。</li><li><strong>删了会坏什么？</strong> 说不出具体坏什么的，多半能删。</li><li><strong>它现在在运行吗？</strong> 在运行的就别碰。</li></ol>
+<p>按这三条，虚拟机删了（官网能重下）、安装包删了（能重下）、缓存删了（自动重建）。</p>
+<h2>踩到的坑</h2>
+<p><strong>坑一：程序装在哪，和它看起来装在哪，不是一回事。</strong></p>
+<p>我删了一个「重复的」DLL，结果夸克浏览器打不开了。后来才发现：安装目录里同名文件是真的会被加载的，不是备份。</p>
+<p><strong>坑二：有些目录不能搬。</strong></p>
+<p>装完软件之后把 <code>Program Files</code> 整体移到 D 盘，当天全好，重启全崩——注册表里的路径还是旧的。</p>
+<p>正确做法是<strong>装的时候就选 D 盘</strong>，装完再搬已经晚了。</p>
+<p><strong>坑三：装到 D 盘的软件，开始菜单会失灵。</strong></p>
+<p>我把 Everything 装到 <code>D:\apps\Everything</code>，开始菜单就搜不到了。解决办法是做目录联接（不是快捷方式）：</p>
+<pre><code class="lang-powershell">New-Item -ItemType Junction -Path &quot;C:\Program Files\Everything&quot; -Target &quot;D:\apps\Everything&quot;</code></pre>
+<p>程序以为自己还在 C 盘，实际文件在 D 盘。</p>
+<h2>结果</h2>
+<p>C 盘 6.5 GB → <strong>37.7 GB</strong>，D 盘还剩 62 GB。</p>
+<p>比数字更值钱的是那张表：现在我知道哪个文件夹装什么、哪些不能动。写在 <code>D盘说明.txt</code> 里，忘了就打开看。</p>
+  </div>
+  <nav class="pager">
+    <a href="2026-11-24-hello.html">← 为什么要自己写一个博客</a>
+    <a href="index.html">回到首页</a>
+    <a href="2026-11-27-p1001.html">洛谷 P1001：第一次 AC 教会我的三件事 →</a>
+  </nav>
+</article>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 你的ID · 用 Python 手写的静态博客</p>
+  </footer>
+</body>
+</html>

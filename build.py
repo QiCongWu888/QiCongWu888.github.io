@@ -17,7 +17,8 @@ import html
 import re
 import shutil
 import sys
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
+from email.utils import format_datetime
 from pathlib import Path
 
 import config
@@ -263,6 +264,12 @@ def post_card(p, base=""):
 # 四、生成
 # ============================================================
 
+def _rfc822(date_str):
+    """RSS 要求的时间格式，例如 Fri, 27 Nov 2026 00:00:00 +0800。"""
+    dt = datetime.strptime(date_str, "%Y-%m-%d").replace(tzinfo=timezone(timedelta(hours=8)))
+    return format_datetime(dt)
+
+
 def write(path, text):
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(text, encoding="utf-8")
@@ -385,7 +392,7 @@ def build():
         ))
 
     # --- RSS ---
-    site_url = "https://example.github.io/"
+    site_url = config.SITE_URL
     items = "".join(
         "<item><title>%s</title><link>%s%s.html</link>"
         "<pubDate>%s</pubDate><description>%s</description></item>"
@@ -393,7 +400,7 @@ def build():
             html.escape(p["title"]),
             site_url,
             p["slug"],
-            p["date"],
+            _rfc822(p["date"]),
             html.escape(p["summary"]),
         )
         for p in posts[:20]
